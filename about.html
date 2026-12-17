@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>Checkout — AstroCros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121217;
+      --surface-2: #1A1A22;
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --gold: #D4AF37;
+      --gold-hover: #E5C158;
+      --burgundy: #7F1D1D;
+      --emerald: #10B981;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(212, 175, 55, 0.42);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] {
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F5;
+      --text: #111827;
+      --muted: #4B5563;
+      --gold: #C2961F;
+      --gold-hover: #A98014;
+      --burgundy: #991B1B;
+      --emerald: #059669;
+      --border: rgba(17, 24, 39, 0.1);
+      --border-gold: rgba(194, 150, 31, 0.45);
+      --shadow: 0 14px 32px rgba(17, 24, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(212, 175, 55, 0.14), transparent 50%),
+        radial-gradient(circle at 14% 85%, rgba(127, 29, 29, 0.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 76px;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 9, 11, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] header { background: rgba(248, 249, 250, 0.88); }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #8C6A12);
+      color: #09090B;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .logo span.gold { color: var(--gold); }
+
+    nav { display: flex; gap: 22px; }
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a.active { color: var(--gold); }
+
+    .actions { display: flex; align-items: center; gap: 8px; }
+
+    .lang-box {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .lang-btn.active { background: var(--gold); color: #09090B; }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    .icon-btn:hover { border-color: var(--border-gold); }
+
+    .count-pill {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #09090B;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .page-head { padding: 40px 0 24px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    h1, h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; }
+    h2 { font-size: 1.35rem; margin-bottom: 16px; }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      padding-bottom: 64px;
+      align-items: start;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--border-gold); }
+    .textarea { min-height: 82px; resize: vertical; }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pay-opt {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pay-opt.active, .pay-opt:hover {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #09090B; width: 100%; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-ghost { background: var(--surface-2); border: 1px solid var(--border); }
+
+    .item-line {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-line img { width: 56px; height: 56px; border-radius: 9px; object-fit: cover; }
+
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-top: 10px; }
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .done-card {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--surface-2);
+      border: 1px solid var(--border-gold);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">AC</span>
+        <span>ASTRO<span class="gold">CROS</span></span>
+      </a>
+
+      <nav>
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="products.html" data-i18n="nav_catalog">Каталог</a>
+        <a href="wishlist.html" data-i18n="nav_wishlist">Избранное</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="faq.html" data-i18n="nav_faq">Вопросы</a>
+      </nav>
+
+      <div class="actions">
+        <div class="lang-box">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeBtn" title="Theme">☀️</button>
+
+        <a href="wishlist.html" class="icon-btn" title="Wishlist">
+          <span>♡</span>
+          <span class="count-pill" id="wishCount">0</span>
+        </a>
+
+        <a href="purchase.html" class="icon-btn" title="Cart">
+          <span>🛒</span>
+          <span class="count-pill" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="tag">AstroCros Express</div>
+      <h1 data-i18n="title">Оформление заказа</h1>
+    </div>
+
+    <div class="checkout-grid" id="checkoutGrid">
+      <form class="box" id="orderForm">
+        <h2 data-i18n="sec_delivery">1. Контакты и доставка</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="fName" data-i18n="lbl_name">Имя и фамилия *</label>
+            <input id="fName" type="text" class="input" required placeholder="Habibullokh H." />
+          </div>
+          <div class="field">
+            <label for="fPhone" data-i18n="lbl_phone">Телефон *</label>
+            <input id="fPhone" type="tel" class="input" required placeholder="+998 90 123 45 67" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fCity" data-i18n="lbl_city">Город *</label>
+            <select id="fCity" class="select">
+              <option value="Tashkent">Tashkent (Same-Day)</option>
+              <option value="Samarkand">Samarkand (1–2 Days)</option>
+              <option value="Bukhara">Bukhara (1–2 Days)</option>
+              <option value="International">International (3–5 Days)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fAddr" data-i18n="lbl_addr">Адрес *</label>
+            <input id="fAddr" type="text" class="input" required placeholder="Street, building, apt" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fNote" data-i18n="lbl_note">Комментарий</label>
+          <textarea id="fNote" class="textarea" placeholder="Delivery time or notes..."></textarea>
+        </div>
+
+        <h2 data-i18n="sec_pay">2. Способ оплаты</h2>
+        <div class="pay-grid" id="payGrid">
+          <div class="pay-opt active" data-pay="card">💳 Uzcard / Humo / Visa</div>
+          <div class="pay-opt" data-pay="payme">⚡ Payme</div>
+          <div class="pay-opt" data-pay="click">🔷 Click</div>
+          <div class="pay-opt" data-pay="cod">💵 Cash</div>
+        </div>
+
+        <button type="submit" class="btn btn-gold" data-i18n="btn_submit">Подтвердить заказ</button>
+      </form>
+
+      <aside class="box" id="summaryBox"></aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DICT = {
+      ru: {
+        nav_home: 'Главная', nav_catalog: 'Каталог', nav_wishlist: 'Избранное', nav_about: 'О нас', nav_faq: 'Вопросы',
+        title: 'Оформление заказа', sec_delivery: '1. Контакты и доставка', sec_pay: '2. Способ оплаты',
+        lbl_name: 'Имя и фамилия *', lbl_phone: 'Телефон *', lbl_city: 'Город *', lbl_addr: 'Адрес *', lbl_note: 'Комментарий',
+        btn_submit: 'Подтвердить заказ', sum_title: 'Ваш заказ', empty: 'Корзина пуста.',
+        go_shop: 'В каталог', sub: 'Сумма', disc: 'Скидка', total: 'Итого',
+        promo_ph: 'Промокод (ASTRO10 / VIP2026)', apply: 'ОК', promo_ok: 'Промокод применён!', promo_bad: 'Неверный промокод',
+        done_t: 'Заказ оформлен!', done_sub: 'Спасибо за покупку в AstroCros. Пара проходит NFC-проверку перед отправкой.'
+      },
+      en: {
+        nav_home: 'Home', nav_catalog: 'Catalog', nav_wishlist: 'Wishlist', nav_about: 'About', nav_faq: 'FAQ',
+        title: 'Checkout', sec_delivery: '1. Contact & Delivery', sec_pay: '2. Payment Method',
+        lbl_name: 'Full Name *', lbl_phone: 'Phone *', lbl_city: 'City *', lbl_addr: 'Address *', lbl_note: 'Note',
+        btn_submit: 'Place Order', sum_title: 'Order Summary', empty: 'Your cart is empty.',
+        go_shop: 'Explore Catalog', sub: 'Subtotal', disc: 'Discount', total: 'Total',
+        promo_ph: 'Promo code (ASTRO10 / VIP2026)', apply: 'Apply', promo_ok: 'Promo applied!', promo_bad: 'Invalid code',
+        done_t: 'Order Confirmed!', done_sub: 'Thank you for shopping at AstroCros. Your pair is undergoing NFC verification.'
+      },
+      uz: {
+        nav_home: 'Bosh sahifa', nav_catalog: 'Katalog', nav_wishlist: 'Saralanganlar', nav_about: 'Biz haqimizda', nav_faq: 'Savollar',
+        title: 'Buyurtma berish', sec_delivery: '1. Aloqa va yetkazish', sec_pay: '2. To‘lov usuli',
+        lbl_name: 'Ism va familiya *', lbl_phone: 'Telefon *', lbl_city: 'Shahar *', lbl_addr: 'Manzil *', lbl_note: 'Izoh',
+        btn_submit: 'Buyurtmani tasdiqlash', sum_title: 'Buyurtma tarkibi', empty: 'Savat bo‘sh.',
+        go_shop: 'Katalogga o‘tish', sub: 'Jami', disc: 'Chegirma', total: 'To‘lovga',
+        promo_ph: 'Promokod (ASTRO10 / VIP2026)', apply: 'OK', promo_ok: 'Promokod qo‘llandi!', promo_bad: 'Noto‘g‘ri kod',
+        done_t: 'Buyurtma qabul qilindi!', done_sub: 'AstroCros xarid uchun rahmat. Juftlik NFC tekshiruvidan o‘tkazilmoqda.'
+      }
+    };
+
+    const SNEAKERS = {
+      'ac-001': { name: { ru: 'AstroCros Veloce «Золото»', en: 'AstroCros Veloce Gold', uz: 'AstroCros Veloce Oltin' }, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=75' },
+      'ac-002': { name: { ru: 'AstroCros Pulse GT-9', en: 'AstroCros Pulse GT-9', uz: 'AstroCros Pulse GT-9' }, img: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=400&q=75' },
+      'ac-003': { name: { ru: 'Heritage Court Low', en: 'Heritage Court Low', uz: 'Heritage Court Low' }, img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=75' },
+      'ac-004': { name: { ru: 'AstroCros Strata Gore-Shield', en: 'AstroCros Strata Gore-Shield', uz: 'AstroCros Strata Gore-Shield' }, img: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=400&q=75' },
+      'ac-005': { name: { ru: 'Solstice Horizon', en: 'Solstice Horizon', uz: 'Solstice Horizon' }, img: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=75' },
+      'ac-006': { name: { ru: 'Heritage Zenith Slate', en: 'Heritage Zenith Slate', uz: 'Heritage Zenith Slate' }, img: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=400&q=75' }
+    };
+
+    let lang = localStorage.getItem('ac_lang') || 'ru';
+    let theme = localStorage.getItem('ac_theme') || 'dark';
+    let cart = JSON.parse(localStorage.getItem('ac_cart') || '[]');
+    let wish = JSON.parse(localStorage.getItem('ac_wish') || '[]');
+    let discount = Number(localStorage.getItem('ac_disc') || '0');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function fmtPrice(usd) {
+      if (lang === 'ru') return Math.round(usd * 92).toLocaleString('ru-RU') + ' ₽';
+      if (lang === 'uz') return Math.round(usd * 12850).toLocaleString('uz-UZ') + " so'm";
+      return '$' + usd;
+    }
+
+    function syncCounters() {
+      document.getElementById('cartCount').textContent = cart.length;
+      document.getElementById('wishCount').textContent = wish.length;
+    }
+
+    function renderSummary() {
+      const dict = DICT[lang] || DICT.ru;
+      const box = document.getElementById('summaryBox');
+      if (!box) return;
+
+      if (!cart.length) {
+        box.innerHTML = `
+          <h2>${dict.sum_title}</h2>
+          <p style="color:var(--muted);margin-bottom:18px;">${dict.empty}</p>
+          <a href="products.html" class="btn btn-gold">${dict.go_shop}</a>
+        `;
+        return;
+      }
+
+      const subUsd = cart.reduce((s, c) => s + Number(c.price || 199), 0);
+      const discUsd = subUsd * discount;
+      const totalUsd = Math.max(0, subUsd - discUsd);
+
+      box.innerHTML = `
+        <h2>${dict.sum_title}</h2>
+        <div>
+          ${cart.map((c) => {
+            const meta = SNEAKERS[c.id] || SNEAKERS['ac-001'];
+            return `
+              <div class="item-line">
+                <img src="${meta.img}" alt="" />
+                <div>
+                  <div style="font-weight:700;font-size:0.86rem;">${meta.name[lang] || meta.name.ru}</div>
+                  <div style="font-size:0.75rem;color:var(--muted);">EU ${c.size || 42}</div>
+                </div>
+                <strong style="font-size:0.88rem;">${fmtPrice(c.price || 199)}</strong>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <input type="text" id="pCode" class="input" style="padding:8px 11px;font-size:0.82rem;" placeholder="${dict.promo_ph}" />
+          <button type="button" class="btn btn-ghost" onclick="applyPromo()">${dict.apply}</button>
+        </div>
+
+        <div class="sum-row"><span>${dict.sub}</span><span>${fmtPrice(subUsd)}</span></div>
+        ${discUsd > 0 ? `<div class="sum-row" style="color:var(--emerald)"><span>${dict.disc}</span><span>−${fmtPrice(discUsd)}</span></div>` : ''}
+        <div class="sum-total"><span>${dict.total}</span><span style="color:var(--gold)">${fmtPrice(totalUsd)}</span></div>
+      `;
+    }
+
+    function applyPromo() {
+      const code = (document.getElementById('pCode')?.value || '').trim().toUpperCase();
+      const dict = DICT[lang] || DICT.ru;
+      if (code === 'ASTRO10' || code === 'VIP2026') {
+        discount = code === 'VIP2026' ? 0.15 : 0.10;
+        localStorage.setItem('ac_disc', String(discount));
+        renderSummary();
+        showToast(dict.promo_ok);
+      } else {
+        showToast(dict.promo_bad);
+      }
+    }
+
+    document.querySelectorAll('.pay-opt').forEach((el) => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.pay-opt').forEach((x) => x.classList.remove('active'));
+        el.classList.add('active');
+      });
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!cart.length) {
+        showToast(DICT[lang]?.empty || 'Cart empty');
+        return;
+      }
+      const dict = DICT[lang] || DICT.ru;
+      const code = 'AC-' + Math.floor(100000 + Math.random() * 900000);
+      cart = [];
+      discount = 0;
+      localStorage.setItem('ac_cart', '[]');
+      localStorage.setItem('ac_disc', '0');
+      syncCounters();
+
+      document.getElementById('checkoutGrid').innerHTML = `
+        <div class="done-card">
+          <div style="font-size:2.4rem;color:var(--emerald);margin-bottom:10px;">✓</div>
+          <h2 style="font-size:1.9rem;margin-bottom:10px;">${dict.done_t}</h2>
+          <p style="color:var(--muted);margin-bottom:18px;">${dict.done_sub}</p>
+          <div style="display:inline-block;padding:8px 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-gold);color:var(--gold);font-weight:800;margin-bottom:22px;">#${code}</div>
+          <div><a href="products.html" class="btn btn-gold" style="max-width:260px;">${dict.go_shop}</a></div>
+        </div>
+      `;
+    });
+
+    function setLang(next) {
+      lang = next;
+      localStorage.setItem('ac_lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+      const dict = DICT[lang] || DICT.ru;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+      renderSummary();
+    }
+
+    function setTheme(next) {
+      theme = next;
+      localStorage.setItem('ac_theme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    document.getElementById('themeBtn').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
+
+    syncCounters();
+    setTheme(theme);
+    setLang(lang);
+  </script>
+</body>
+</html>

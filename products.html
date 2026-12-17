@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>Catalog — AstroCros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121217;
+      --surface-2: #1A1A22;
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --gold: #D4AF37;
+      --gold-hover: #E5C158;
+      --burgundy: #7F1D1D;
+      --emerald: #10B981;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(212, 175, 55, 0.42);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] {
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F5;
+      --text: #111827;
+      --muted: #4B5563;
+      --gold: #C2961F;
+      --gold-hover: #A98014;
+      --burgundy: #991B1B;
+      --emerald: #059669;
+      --border: rgba(17, 24, 39, 0.1);
+      --border-gold: rgba(194, 150, 31, 0.45);
+      --shadow: 0 14px 32px rgba(17, 24, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(212, 175, 55, 0.14), transparent 50%),
+        radial-gradient(circle at 14% 85%, rgba(127, 29, 29, 0.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 76px;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 9, 11, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] header { background: rgba(248, 249, 250, 0.88); }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #8C6A12);
+      color: #09090B;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .logo span.gold { color: var(--gold); }
+
+    nav { display: flex; gap: 22px; }
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a.active { color: var(--gold); }
+
+    .actions { display: flex; align-items: center; gap: 8px; }
+
+    .lang-box {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .lang-btn.active { background: var(--gold); color: #09090B; }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    .icon-btn:hover { border-color: var(--border-gold); }
+
+    .count-pill {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #09090B;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    /* Hero Banner */
+    .page-head {
+      padding: 44px 0 24px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .sub { color: var(--muted); max-width: 600px; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 24px 0 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+    .chip:hover { border-color: var(--border-gold); color: var(--text); }
+    .chip.active { background: var(--gold); color: #09090B; border-color: var(--gold); }
+
+    .search-sort {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      max-width: 520px;
+      justify-content: flex-end;
+    }
+
+    .input, .select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .input { flex: 1; min-width: 190px; }
+    .input:focus, .select:focus { border-color: var(--border-gold); }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+      padding-bottom: 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--border-gold); }
+
+    .card-img {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #09090B;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.7);
+      color: #FAFAFA;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+    }
+    .wish-btn.active { background: var(--burgundy); color: #FECDD3; }
+
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-title { font-size: 1.08rem; font-weight: 700; }
+    .card-sub { font-size: 0.84rem; color: var(--muted); }
+
+    .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .sz {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .sz.active { background: var(--gold); color: #09090B; border-color: var(--gold); }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price { font-family: 'Oswald', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #09090B; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-ghost { background: var(--surface-2); border: 1px solid var(--border); }
+
+    /* Drawer (hidden off-screen by default) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(400px, 100%);
+      background: var(--surface);
+      border-left: 1px solid var(--border-gold);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .cart-row img { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--surface-2);
+      border: 1px solid var(--border-gold);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .search-sort { max-width: 100%; justify-content: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">AC</span>
+        <span>ASTRO<span class="gold">CROS</span></span>
+      </a>
+
+      <nav>
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="products.html" class="active" data-i18n="nav_catalog">Каталог</a>
+        <a href="wishlist.html" data-i18n="nav_wishlist">Избранное</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="faq.html" data-i18n="nav_faq">Вопросы</a>
+      </nav>
+
+      <div class="actions">
+        <div class="lang-box">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeBtn" title="Theme">☀️</button>
+
+        <a href="wishlist.html" class="icon-btn" title="Wishlist">
+          <span>♡</span>
+          <span class="count-pill" id="wishCount">0</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="openDrawerBtn" title="Cart">
+          <span>🛒</span>
+          <span class="count-pill" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="tag" data-i18n="tag">Коллекция</div>
+      <h1 data-i18n="title">Каталог кроссовок</h1>
+      <p class="sub" data-i18n="sub">Эксклюзивные кроссовки, карбоновые городские раннеры и нумерованные капсульные релизы.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="catChips">
+        <button type="button" class="chip active" data-cat="all" data-i18n="c_all">Все</button>
+        <button type="button" class="chip" data-cat="limited" data-i18n="c_lim">Лимитки</button>
+        <button type="button" class="chip" data-cat="running" data-i18n="c_run">Беговые</button>
+        <button type="button" class="chip" data-cat="lifestyle" data-i18n="c_life">Лайфстайл</button>
+        <button type="button" class="chip" data-cat="techwear" data-i18n="c_tech">Техвир</button>
+      </div>
+
+      <div class="search-sort">
+        <input type="search" id="searchInput" class="input" placeholder="Поиск по модели или бренду..." />
+        <select id="sortSelect" class="select">
+          <option value="featured" data-i18n="s_feat">Популярные</option>
+          <option value="asc" data-i18n="s_asc">Цена: по возрастанию</option>
+          <option value="desc" data-i18n="s_desc">Цена: по убыванию</option>
+          <option value="rate" data-i18n="s_rate">По рейтингу</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="catalogGrid"></div>
+  </main>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <strong style="font-family:'Oswald',sans-serif;font-size:1.2rem;text-transform:uppercase;" data-i18n="cart_title">Ваша корзина</strong>
+      <button type="button" id="closeDrawerBtn" style="font-size:1.2rem;">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DICT = {
+      ru: {
+        nav_home: 'Главная', nav_catalog: 'Каталог', nav_wishlist: 'Избранное', nav_about: 'О нас', nav_faq: 'Вопросы',
+        tag: 'Коллекция', title: 'Каталог кроссовок',
+        sub: 'Эксклюзивные кроссовки, карбоновые городские раннеры и нумерованные капсульные релизы.',
+        c_all: 'Все', c_lim: 'Лимитки', c_run: 'Беговые', c_life: 'Лайфстайл', c_tech: 'Техвир',
+        s_feat: 'Популярные', s_asc: 'Цена: по возрастанию', s_desc: 'Цена: по убыванию', s_rate: 'По рейтингу',
+        add: 'В корзину', added: 'Добавлено в корзину!', cart_title: 'Ваша корзина', empty: 'Корзина пуста.',
+        total: 'Итого', checkout: 'Оформить заказ', promo_ph: 'Промокод (ASTRO10)', apply: 'ОК',
+        promo_ok: 'Скидка 10% применена!', promo_bad: 'Неверный промокод'
+      },
+      en: {
+        nav_home: 'Home', nav_catalog: 'Catalog', nav_wishlist: 'Wishlist', nav_about: 'About', nav_faq: 'FAQ',
+        tag: 'Collection', title: 'Sneaker Catalog',
+        sub: 'Exclusive sneakers, carbon-plated street runners, and numbered collector capsules.',
+        c_all: 'All', c_lim: 'Limited', c_run: 'Running', c_life: 'Lifestyle', c_tech: 'Techwear',
+        s_feat: 'Featured', s_asc: 'Price: Low to High', s_desc: 'Price: High to Low', s_rate: 'Top Rated',
+        add: 'Add to Cart', added: 'Added to cart!', cart_title: 'Your Cart', empty: 'Your cart is empty.',
+        total: 'Total', checkout: 'Checkout', promo_ph: 'Promo (ASTRO10)', apply: 'Apply',
+        promo_ok: '10% discount applied!', promo_bad: 'Invalid code'
+      },
+      uz: {
+        nav_home: 'Bosh sahifa', nav_catalog: 'Katalog', nav_wishlist: 'Saralanganlar', nav_about: 'Biz haqimizda', nav_faq: 'Savollar',
+        tag: 'Kolleksiya', title: 'Krossovkalar katalogi',
+        sub: 'Eksklyuziv krossovkalar, karbonli shahar modellari va raqamlangan maxsus kolleksiyalar.',
+        c_all: 'Barchasi', c_lim: 'Cheklangan', c_run: 'Yugurish', c_life: 'Kundalik', c_tech: 'Texnik',
+        s_feat: 'Ommabop', s_asc: 'Narx: arzondan qimmatga', s_desc: 'Narx: qimmatdan arzonga', s_rate: 'Reyting bo‘yicha',
+        add: 'Savatga', added: 'Savatga qo‘shildi!', cart_title: 'Savatingiz', empty: 'Savat bo‘sh.',
+        total: 'Jami', checkout: 'Buyurtma berish', promo_ph: 'Promokod (ASTRO10)', apply: 'OK',
+        promo_ok: '10% chegirma qo‘llandi!', promo_bad: 'Noto‘g‘ri kod'
+      }
+    };
+
+    const SNEAKERS = [
+      {
+        id: 'ac-001', cat: 'limited', brand: 'AstroCros Lab', price: 289, rate: 4.9, badge: 'LIMITED',
+        sizes: [40, 41, 42, 43, 44],
+        img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+        name: { ru: 'AstroCros Veloce «Золото»', en: 'AstroCros Veloce Gold', uz: 'AstroCros Veloce Oltin' },
+        sub: { ru: 'Карбоновый раннер с золотыми акцентами', en: 'Carbon street runner with gold accents', uz: 'Oltin detallarga ega karbonli model' }
+      },
+      {
+        id: 'ac-002', cat: 'running', brand: 'AstroCros Lab', price: 215, rate: 4.8, badge: 'NEW',
+        sizes: [39, 40, 41, 42, 43, 44],
+        img: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80',
+        name: { ru: 'AstroCros Pulse GT-9', en: 'AstroCros Pulse GT-9', uz: 'AstroCros Pulse GT-9' },
+        sub: { ru: 'Упругая амортизация на каждый день', en: 'Responsive daily trainer', uz: 'Har kunlik yugurish modeli' }
+      },
+      {
+        id: 'ac-003', cat: 'lifestyle', brand: 'Heritage Vault', price: 195, rate: 4.7, badge: 'VAULT',
+        sizes: [38, 39, 40, 41, 42, 43],
+        img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80',
+        name: { ru: 'Heritage Court Low', en: 'Heritage Court Low', uz: 'Heritage Court Low' },
+        sub: { ru: 'Натуральная кожа и классический рант', en: 'Full-grain leather court classic', uz: 'Tabiiy charmli klassik model' }
+      },
+      {
+        id: 'ac-004', cat: 'techwear', brand: 'AstroCros Lab', price: 265, rate: 4.9, badge: 'TECH',
+        sizes: [40, 41, 42, 43, 44, 45],
+        img: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80',
+        name: { ru: 'AstroCros Strata Gore-Shield', en: 'AstroCros Strata Gore-Shield', uz: 'AstroCros Strata Gore-Shield' },
+        sub: { ru: 'Защита от влаги и цепкий протектор', en: 'Weather-resistant all-terrain pair', uz: 'Namlikdan himoyalangan mustahkam model' }
+      },
+      {
+        id: 'ac-005', cat: 'limited', brand: 'Solstice Studio', price: 310, rate: 5.0, badge: 'DROP',
+        sizes: [40, 41, 42, 43],
+        img: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80',
+        name: { ru: 'Solstice Horizon', en: 'Solstice Horizon', uz: 'Solstice Horizon' },
+        sub: { ru: 'Нумерованная капсула (500 пар)', en: 'Numbered capsule (500 pairs)', uz: 'Raqamlangan kapsula (500 juft)' }
+      },
+      {
+        id: 'ac-006', cat: 'lifestyle', brand: 'Heritage Vault', price: 179, rate: 4.6, badge: 'SALE',
+        sizes: [39, 40, 41, 42, 43, 44],
+        img: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80',
+        name: { ru: 'Heritage Zenith Slate', en: 'Heritage Zenith Slate', uz: 'Heritage Zenith Slate' },
+        sub: { ru: 'Графитовый минимализм на каждый день', en: 'Minimalist everyday slate pair', uz: 'Kundalik grafit rangli model' }
+      }
+    ];
+
+    let lang = localStorage.getItem('ac_lang') || 'ru';
+    let theme = localStorage.getItem('ac_theme') || 'dark';
+    let cart = JSON.parse(localStorage.getItem('ac_cart') || '[]');
+    let wish = JSON.parse(localStorage.getItem('ac_wish') || '[]');
+    let discount = Number(localStorage.getItem('ac_disc') || '0');
+    let activeCat = 'all';
+    let chosenSizes = {};
+    SNEAKERS.forEach((s) => (chosenSizes[s.id] = 42));
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function fmtPrice(usd) {
+      if (lang === 'ru') return Math.round(usd * 92).toLocaleString('ru-RU') + ' ₽';
+      if (lang === 'uz') return Math.round(usd * 12850).toLocaleString('uz-UZ') + " so'm";
+      return '$' + usd;
+    }
+
+    function syncCounters() {
+      document.getElementById('cartCount').textContent = cart.length;
+      document.getElementById('wishCount').textContent = wish.length;
+    }
+
+    function pickSize(id, sz) {
+      chosenSizes[id] = sz;
+      renderGrid();
+    }
+
+    function toggleWish(id) {
+      const i = wish.indexOf(id);
+      if (i > -1) wish.splice(i, 1); else wish.push(id);
+      localStorage.setItem('ac_wish', JSON.stringify(wish));
+      syncCounters();
+      renderGrid();
+    }
+
+    function addToCart(id) {
+      const item = SNEAKERS.find((s) => s.id === id);
+      if (!item) return;
+      cart.push({ id, size: chosenSizes[id] || 42, price: item.price });
+      localStorage.setItem('ac_cart', JSON.stringify(cart));
+      syncCounters();
+      renderDrawer();
+      showToast(DICT[lang]?.added || 'Added!');
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      localStorage.setItem('ac_cart', JSON.stringify(cart));
+      syncCounters();
+      renderDrawer();
+    }
+
+    function renderGrid() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+      const dict = DICT[lang] || DICT.ru;
+
+      let list = SNEAKERS.filter((s) => {
+        const okCat = activeCat === 'all' || s.cat === activeCat;
+        const title = (s.name[lang] || s.name.ru).toLowerCase();
+        const okQ = !q || title.includes(q) || s.brand.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      if (sort === 'asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'desc') list.sort((a, b) => b.price - a.price);
+      if (sort === 'rate') list.sort((a, b) => b.rate - a.rate);
+
+      document.getElementById('catalogGrid').innerHTML = list.map((s) => {
+        const isW = wish.includes(s.id);
+        return `
+          <article class="card">
+            <div class="card-img">
+              <span class="badge">${s.badge}</span>
+              <button type="button" class="wish-btn ${isW ? 'active' : ''}" onclick="toggleWish('${s.id}')">${isW ? '♥' : '♡'}</button>
+              <img src="${s.img}" alt="${s.name[lang] || s.name.ru}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>${s.brand}</span><span style="color:var(--gold)">★ ${s.rate}</span></div>
+              <div class="card-title">${s.name[lang] || s.name.ru}</div>
+              <div class="card-sub">${s.sub[lang] || s.sub.ru}</div>
+              <div class="sizes">
+                ${s.sizes.map((sz) => `
+                  <button type="button" class="sz ${chosenSizes[s.id] === sz ? 'active' : ''}" onclick="pickSize('${s.id}', ${sz})">${sz}</button>
+                `).join('')}
+              </div>
+              <div class="card-foot">
+                <span class="price">${fmtPrice(s.price)}</span>
+                <button type="button" class="btn btn-gold" onclick="addToCart('${s.id}')">${dict.add}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDrawer() {
+      const dict = DICT[lang] || DICT.ru;
+      const body = document.getElementById('drawerBody');
+      const foot = document.getElementById('drawerFoot');
+
+      if (!cart.length) {
+        body.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px 0;">${dict.empty}</p>`;
+        foot.innerHTML = '';
+        return;
+      }
+
+      const sumUsd = cart.reduce((acc, c) => acc + c.price, 0);
+      const totalUsd = Math.max(0, sumUsd * (1 - discount));
+
+      body.innerHTML = cart.map((c, idx) => {
+        const s = SNEAKERS.find((x) => x.id === c.id) || SNEAKERS[0];
+        return `
+          <div class="cart-row">
+            <img src="${s.img}" alt="" />
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;">${s.name[lang] || s.name.ru}</div>
+              <div style="font-size:0.75rem;color:var(--muted);">EU ${c.size} • ${fmtPrice(c.price)}</div>
+            </div>
+            <button type="button" onclick="removeFromCart(${idx})" style="color:var(--muted);font-size:1rem;">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      foot.innerHTML = `
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="text" id="promoField" class="input" style="padding:8px 10px;font-size:0.8rem;" placeholder="${dict.promo_ph}" />
+          <button type="button" class="btn btn-ghost" onclick="applyPromo()">${dict.apply}</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-bottom:12px;">
+          <span>${dict.total}</span>
+          <span style="color:var(--gold)">${fmtPrice(totalUsd)}</span>
+        </div>
+        <a href="purchase.html" class="btn btn-gold" style="width:100%;">${dict.checkout}</a>
+      `;
+    }
+
+    function applyPromo() {
+      const val = (document.getElementById('promoField')?.value || '').trim().toUpperCase();
+      const dict = DICT[lang] || DICT.ru;
+      if (val === 'ASTRO10' || val === 'VIP2026') {
+        discount = val === 'VIP2026' ? 0.15 : 0.10;
+        localStorage.setItem('ac_disc', String(discount));
+        renderDrawer();
+        showToast(dict.promo_ok);
+      } else {
+        showToast(dict.promo_bad);
+      }
+    }
+
+    function openDrawer() {
+      renderDrawer();
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    }
+
+    function setLang(next) {
+      lang = next;
+      localStorage.setItem('ac_lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+      const dict = DICT[lang] || DICT.ru;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+      renderGrid();
+      renderDrawer();
+    }
+
+    function setTheme(next) {
+      theme = next;
+      localStorage.setItem('ac_theme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    document.getElementById('themeBtn').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('backdrop').addEventListener('click', closeDrawer);
+    document.getElementById('searchInput').addEventListener('input', renderGrid);
+    document.getElementById('sortSelect').addEventListener('change', renderGrid);
+
+    document.querySelectorAll('.chip').forEach((ch) => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach((x) => x.classList.remove('active'));
+        ch.classList.add('active');
+        activeCat = ch.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    syncCounters();
+    setTheme(theme);
+    setLang(lang);
+  </script>
+</body>
+</html>
